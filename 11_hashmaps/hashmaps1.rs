@@ -8,12 +8,16 @@ use std::collections::HashMap;
 
 fn fruit_basket() -> HashMap<String, u32> {
     // TODO: Declare the hash map.
-    // let mut basket =
-
+    let mut basket = HashMap::new();
+    basket.insert(String::from("Orange"), 1);
     // Two bananas are already given for you :)
     basket.insert(String::from("banana"), 2);
 
     // TODO: Put more fruits in your basket.
+    basket.insert(String::from("Apple"), 3);
+    basket.insert(String::from("Mango"), 4);
+    basket.insert(String::from("kiwi"), 5);
+    basket.insert(String::from("Avacado"), 6);
 
     basket
 }
