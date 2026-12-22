@@ -46,22 +46,14 @@ impl State {
     fn process(&mut self, message: Message) {
         // TODO: Create a match expression to process the different message
         // variants using the methods defined above.
-        match message{
-            Message::Move(Point) => {
-                self.move_position(Point)
-            }
-            Message::Resize{width:u8 , height: u8} => {
-                self.resize(self.width , self.height)
-            }
+        match message {
+            Message::Move(point) => self.move_position(point),
+            Message::Resize { width, height } => self.resize(width, height),
             Message::Echo(s) => {
-                self.message()
+                self.echo(s);
             }
-            Message::ChangeColor(red,green,blue) => {
-                self.change_color(red ,green ,blue)
-            }
-            Message::Quit => {
-                self.quit()
-            }
+            Message::ChangeColor(red, green, blue) => self.change_color(red, green, blue),
+            Message::Quit => self.quit(),
         }
     }
 }
